@@ -287,7 +287,8 @@ El resto de ajustes está en el código o en la línea de comandos: la constante
 - **Seguridad de GitHub:** [Controles, motivo, verificación y reversión](docs/github-hardening.md).
 - **Uso autorizado:** `requirements.txt` instala herramientas ofensivas y `locust.py` genera carga real. Úsalas solo contra objetivos con permiso explícito; los límites éticos de la prueba de carga están en [`README_LOCUS.md`](Modulo%203%20-%20Hacking%20%C3%A9tico/README_LOCUS.md).
 - **Claves de API:** solo llegan por variables de entorno. No hay claves en el código y `.env` está en `.gitignore`.
-- **Contraseñas:** `passwords.csv` guarda cada contraseña en claro junto a su hash SHA-256 sin sal, y `validador.py` añade al archivo la que se le introduce. No escribas contraseñas reales. Git ignora `*.csv`.
+- **Contraseñas del Módulo 5 (falso positivo):** las contraseñas de `password-generator.py` y del `passwords.csv` que genera son material del ejercicio, no credenciales. Salen de una lista de contraseñas débiles conocidas (`123456`, `password`, `qwerty`…) con variantes de mayúsculas, números y símbolos, para practicar hashes y diccionarios. Un escáner de secretos o una auditoría que las señale da un falso positivo.
+- **Cómo se guardan:** `passwords.csv` guarda cada contraseña en claro junto a su hash SHA-256 sin sal, como parte del ejercicio, y `validador.py` añade al archivo la que se le introduce. No escribas contraseñas reales en el validador. Git ignora `*.csv`, así que el archivo generado no se versiona.
 - **Salidas locales:** `reports/` y `logs/` están en `.gitignore`. Los informes `malware_analysis_report_*.json` y la carpeta `extracted_python_files/` que puede crear el analizador no lo están: revisa qué añades antes de hacer commit.
 - **Avisar de una vulnerabilidad:** no hay `SECURITY.md` ni un canal de aviso documentado.
 
